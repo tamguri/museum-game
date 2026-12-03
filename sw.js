@@ -1,5 +1,5 @@
 // Museum game service worker: offline caching of the whole game.
-const CACHE = 'museum-game-v9';
+const CACHE = 'museum-game-v10';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -23,6 +23,8 @@ self.addEventListener('fetch', (event) => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+    // The entrance video streams from the network (range requests); never cached, never blocks first load.
+    if (url.pathname.endsWith('.mp4')) return;
 
     // Navigations: network first, fall back to the cached shell when offline.
     if (req.mode === 'navigate') {
