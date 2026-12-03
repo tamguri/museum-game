@@ -1,5 +1,5 @@
 // Museum game service worker: offline caching of the whole game.
-const CACHE = 'museum-game-v12';
+const CACHE = 'museum-game-v14';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
