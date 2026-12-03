@@ -9,7 +9,6 @@
   "scope": "./",
   "orientation": "landscape",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0b0d16",
   "theme_color": "#0b0d16",
   "icons": [
