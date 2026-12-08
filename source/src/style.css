@@ -655,6 +655,15 @@ h1, h2 { color: var(--ink); text-shadow: none; }
 .chain-card .wing-years { font-size: 9.5px; }
 .chain-card .wing-count { font-size: 10.5px; padding: 0 6px; align-self: center; }
 .chain-card.soon { opacity: .55; border-style: dashed; background: transparent; box-shadow: none; cursor: default; }
+
+/* narrow landscape phones (CSS width under ~720px): the single-row chain crushes 8 cards
+   to unreadable slivers and hides the rest behind horizontal scroll. Wrap to a 3-per-row
+   grid instead: full titles readable, vertical scroll in the tracks area is discoverable. */
+@media (max-width: 720px) {
+  .chain { flex-wrap: wrap; gap: 6px; overflow-x: visible; padding-bottom: 0; }
+  .chain-link { display: none; }
+  .chain-card { flex: 1 1 29%; width: auto; min-width: 0; max-width: none; }
+}
 .chain-link { flex: none; align-self: center; width: 14px; border-top: 2.5px dashed var(--soft); opacity: .55; position: relative; }
 .chain-link::after { content: ''; position: absolute; left: -2px; top: -5.5px; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; border-right: 7px solid var(--soft); }
 .chain-link.on { border-top-color: var(--teal); opacity: 1; }
@@ -802,7 +811,7 @@ h1, h2 { color: var(--ink); text-shadow: none; }
 @keyframes dtMid { 0% { opacity: 0; } 6%, 100% { opacity: 1; } }
 @keyframes dtOpen { 0%, 22% { opacity: 0; } 34%, 100% { opacity: 1; } }
 @keyframes dtSpill { 0%, 25% { opacity: 0; } 50%, 100% { opacity: 1; } }
-@keyframes dtWalk { 0%, 42% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -50%) scale(6); } }
+@keyframes dtWalk { 0%, 42% { transform: translateX(-50%) scale(1); } 100% { transform: translateX(-50%) scale(6); } }
 @keyframes dtFade { 0%, 66% { opacity: 0; } 100% { opacity: 1; } }
 .hub .hub-door, .hub .hub-door.done { background: transparent !important; animation: none !important; }
 .hub .hub-door.soon { background: rgba(240,236,226,.38) !important; }
