@@ -1,3 +1,5 @@
+import { CINEMA_WINGS, CINEMA_WORKS } from './cinema';
+import { TV_WINGS, TV_WORKS } from './tv';
 export interface Question {
   q: string;
   options: string[];
@@ -14,6 +16,8 @@ export interface Work {
   kind: string;
   optional?: boolean;
   img: string;
+  linkUrl?: string;
+  linkLabel?: string;
   decoded: string;
   questions: Question[];
 }
@@ -25,7 +29,7 @@ export interface Wing {
   workIds: string[];
 }
 
-export const WINGS: Wing[] = [
+export const BASE_WINGS: Wing[] = [
   { id: 'w1', name: 'אגף ההמצאה', years: '1835–1839', workIds: ['talbot', 'daguerre', 'cornelius', 'maurisset'] },
   { id: 'w2', name: 'אגף התיעוד', years: '1860–1873', workIds: ['jackson', 'warnod', 'bisson'] },
   { id: 'w3', name: 'אגף האמנות וההמונים', years: '1858–1908', workIds: ['robinson', 'cameron', 'nadar', 'kodak'] },
@@ -34,7 +38,7 @@ export const WINGS: Wing[] = [
   { id: 'w6', name: 'אגף שפת הצילום', years: 'קודים חזותיים', workIds: ['codeangle', 'codecomp', 'codemoment', 'codelight', 'codevs'] },
 ];
 
-export const WORKS: Record<string, Work> = {
+const BASE_WORKS: Record<string, Work> = {
   talbot: {
     id: 'talbot',
     title: 'חלון מסורג במנזר לקוק',
@@ -738,4 +742,15 @@ export const WORKS: Record<string, Work> = {
   },
 };
 
+export const WINGS: Wing[] = [...BASE_WINGS, ...CINEMA_WINGS, ...TV_WINGS];
+export const WORKS: Record<string, Work> = { ...BASE_WORKS, ...CINEMA_WORKS, ...TV_WORKS };
 export const TOTAL_WORKS = Object.keys(WORKS).length;
+
+// Topic chains: each track is an ordered chain of chapters (wings) of one topic.
+// A wing's door leads to the next chapter of the same topic; the last chapter of a track leads to the next track.
+export interface Track { id: string; name: string; icon: 'camera' | 'film'; wingIds: string[]; soon?: string }
+export const TRACKS: Track[] = [
+  { id: 'photo', name: 'מסלול הצילום', icon: 'camera', wingIds: ['w1', 'w2', 'w6', 'w3', 'w4', 'w5'] },
+  { id: 'cinema', name: 'מסלול הקולנוע והטלוויזיה', icon: 'film', wingIds: ['w7', 'w8', 'w9', 'w10', 'w11', 'w12', 'w13', 'w14'] },
+];
+export const ORDERED_WINGS: Wing[] = TRACKS.flatMap(t => t.wingIds.map(id => WINGS.find(w => w.id === id)!));
