@@ -656,13 +656,14 @@ h1, h2 { color: var(--ink); text-shadow: none; }
 .chain-card .wing-count { font-size: 10.5px; padding: 0 6px; align-self: center; }
 .chain-card.soon { opacity: .55; border-style: dashed; background: transparent; box-shadow: none; cursor: default; }
 
-/* narrow landscape phones (CSS width under ~720px): the single-row chain crushes 8 cards
-   to unreadable slivers and hides the rest behind horizontal scroll. Wrap to a 3-per-row
-   grid instead: full titles readable, vertical scroll in the tracks area is discoverable. */
-@media (max-width: 720px) {
-  .chain { flex-wrap: wrap; gap: 6px; overflow-x: visible; padding-bottom: 0; }
+/* the single-row chain only stays readable when 8 cards fit at ~135px+ each (~1180px CSS
+   width). Below that it crushes titles to letter fragments and hides cards behind invisible
+   horizontal scroll — so it becomes an auto-fit grid of readable cards with vertical page
+   scroll instead. Phone portrait AND landscape both fall under this; desktops keep the row. */
+@media (max-width: 1180px) {
+  .chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; overflow-x: visible; padding-bottom: 0; }
   .chain-link { display: none; }
-  .chain-card { flex: 1 1 29%; width: auto; min-width: 0; max-width: none; }
+  .chain-card { width: auto; min-width: 0; max-width: none; flex: none; }
 }
 .chain-link { flex: none; align-self: center; width: 14px; border-top: 2.5px dashed var(--soft); opacity: .55; position: relative; }
 .chain-link::after { content: ''; position: absolute; left: -2px; top: -5.5px; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; border-right: 7px solid var(--soft); }
