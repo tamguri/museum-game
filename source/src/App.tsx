@@ -61,8 +61,10 @@ export function App() {
     const addHint = () => setProgress({ ...progress, hints: progress.hints + 1 });
     const wingDone = (wingId: string) => WINGS.find(w => w.id === wingId)!.workIds.every(id => decodedSet.has(id));
     const wingCount = (wingId: string) => WINGS.find(w => w.id === wingId)!.workIds.filter(id => decodedSet.has(id)).length;
-    // A chapter opens in chain order, and any chapter already started or completed stays enterable for replay.
-    const nodeUnlocked = (i: number) => i === 0 || wingDone(ORDERED_WINGS[i].id) || wingCount(ORDERED_WINGS[i].id) > 0 || wingDone(ORDERED_WINGS[i - 1].id);
+    // Every track's first chapter is open from the start (her call, Dec 8); inside a track chapters open in chain order,
+    // and any chapter already started or completed stays enterable for replay.
+    const TRACK_STARTS = new Set(TRACKS.map(t => t.wingIds[0]));
+    const nodeUnlocked = (i: number) => i === 0 || TRACK_STARTS.has(ORDERED_WINGS[i].id) || wingDone(ORDERED_WINGS[i].id) || wingCount(ORDERED_WINGS[i].id) > 0 || wingDone(ORDERED_WINGS[i - 1].id);
     const gotoNode = (i: number) => {
         if (i >= ORDERED_WINGS.length) { setScreen({ name: 'finale' }); return; }
         setScreen({ name: 'wing', wing: ORDERED_WINGS[i].id, intro: true });
